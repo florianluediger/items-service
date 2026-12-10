@@ -1,0 +1,4 @@
+version: 1
+reviews:
+  default:
+    review_depth: verification-testing
