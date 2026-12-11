@@ -35,3 +35,17 @@ resource "aws_iam_role_policy" "items_read_only" {
   role   = aws_iam_role.api_lambda.id
   policy = data.aws_iam_policy_document.items_read_only.json
 }
+
+data "aws_iam_policy_document" "items_create" {
+  statement {
+    sid       = "CreateItems"
+    actions   = ["dynamodb:PutItem"]
+    resources = [aws_dynamodb_table.items.arn]
+  }
+}
+
+resource "aws_iam_role_policy" "items_create" {
+  name   = "items-create"
+  role   = aws_iam_role.api_lambda.id
+  policy = data.aws_iam_policy_document.items_create.json
+}

@@ -29,6 +29,7 @@ resource "aws_lambda_function" "api" {
   depends_on = [
     aws_cloudwatch_log_group.api_lambda,
     aws_iam_role_policy_attachment.api_lambda_logs,
+    aws_iam_role_policy.items_create,
   ]
 }
 
