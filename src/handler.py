@@ -4,6 +4,7 @@ import time
 from decimal import Decimal
 
 import boto3
+from botocore.exceptions import ClientError
 
 TABLE = boto3.resource("dynamodb").Table(os.environ["TABLE_NAME"])
 
@@ -42,6 +43,35 @@ def response(status: int, body: dict) -> dict:
 
 
 def handler(event, context):
+    if event.get("routeKey") == "POST /items":
+        return create_item(event)
+    return get_item(event)
+
+
+def create_item(event):
+    try:
+        body = json.loads(event.get("body") or "{}")
+    except json.JSONDecodeError:
+        return response(400, {"error": "Body ist kein gültiges JSON"})
+
+    item_id, name = body.get("id"), body.get("name")
+    if not item_id or not name:
+        return response(400, {"error": "id und name sind Pflichtfelder"})
+
+    try:
+        TABLE.put_item(
+            Item={"id": str(item_id), "name": str(name)},
+            ConditionExpression="attribute_not_exists(id)",
+        )
+    except ClientError as e:
+        if e.response["Error"]["Code"] == "ConditionalCheckFailedException":
+            return response(409, {"error": f"Item {item_id} existiert bereits"})
+        raise
+
+    return response(201, {"id": str(item_id), "name": str(name)})
+
+
+def get_item(event):
     item_id = (event.get("pathParameters") or {}).get("id")
     if not item_id:
         return response(400, {"error": "id fehlt"})
