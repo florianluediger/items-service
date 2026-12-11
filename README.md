@@ -2,7 +2,7 @@
 
 Serverless-API für den Artikelkatalog des Shops.
 
-- **API Gateway (HTTP API):** `GET /items/{id}`
+- **API Gateway (HTTP API):** `GET /items/{id}`, `POST /items`
 - **Lambda (Python 3.13):** liest den Artikel aus DynamoDB und liefert `200` oder `404`
 - **DynamoDB:** Tabelle `shop-items` (On-Demand). Die Katalogdaten pflegt der Katalog-Import.
 - **CloudWatch:** Custom Metric `ItemNotFound`, Alarme auf `ItemNotFound` und Lambda-Fehler
