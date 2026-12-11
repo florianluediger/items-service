@@ -33,5 +33,5 @@ resource "aws_lambda_function" "api" {
 }
 
 locals {
-  metric_namespace = "Shop"
+  metric_namespace = "ItemsService"
 }
