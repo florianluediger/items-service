@@ -16,6 +16,14 @@ resource "aws_apigatewayv2_route" "get_item" {
   target    = "integrations/${aws_apigatewayv2_integration.api_lambda.id}"
 }
 
+# Schreibzugriff nur für interne Clients mit IAM-Credentials (SigV4)
+resource "aws_apigatewayv2_route" "create_item" {
+  api_id             = aws_apigatewayv2_api.http.id
+  route_key          = "POST /items"
+  authorization_type = "AWS_IAM"
+  target             = "integrations/${aws_apigatewayv2_integration.api_lambda.id}"
+}
+
 resource "aws_apigatewayv2_stage" "default" {
   api_id      = aws_apigatewayv2_api.http.id
   name        = "$default"
