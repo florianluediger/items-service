@@ -5,12 +5,12 @@ data "archive_file" "api_lambda" {
 }
 
 resource "aws_cloudwatch_log_group" "api_lambda" {
-  name              = "/aws/lambda/${var.project_name}-api"
+  name              = "/aws/lambda/${var.project_name}-items-api"
   retention_in_days = 7
 }
 
 resource "aws_lambda_function" "api" {
-  function_name    = "${var.project_name}-api"
+  function_name    = "${var.project_name}-items-api"
   role             = aws_iam_role.api_lambda.arn
   runtime          = "python3.13"
   handler          = "handler.handler"
