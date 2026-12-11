@@ -21,9 +21,10 @@ resource "aws_apigatewayv2_stage" "default" {
   name        = "$default"
   auto_deploy = true
 
+  # Schutz vor Missbrauch und unerwarteten Kosten
   default_route_settings {
-    throttling_burst_limit = 20
-    throttling_rate_limit  = 10
+    throttling_burst_limit = 5
+    throttling_rate_limit  = 3
   }
 }
 
